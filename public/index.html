@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browser Agent UI</title>
+  <meta name="description" content="AI-powered browser automation — run YouTube, ChatGPT, and clone tasks from a beautiful dashboard." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Background particles ── -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <div class="app">
+
+    <!-- ── Header ── -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">Agent<span class="logo-accent">UI</span></span>
+        </div>
+        <span class="header-subtitle">Browser Automation Dashboard</span>
+      </div>
+      <div class="header-right">
+        <div class="status-pill" id="globalStatus">
+          <span class="status-dot idle"></span>
+          <span class="status-label">Idle</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── Task Cards ── -->
+    <section class="tasks-section">
+      <h2 class="section-title">Choose a Task</h2>
+      <div class="cards-grid">
+
+        <!-- YouTube Card -->
+        <div class="card card-youtube" id="card-youtube">
+          <div class="card-glow"></div>
+          <div class="card-header">
+            <div class="card-icon">🎬</div>
+            <div class="card-badge">YouTube</div>
+          </div>
+          <h3 class="card-title">Play Random Video</h3>
+          <p class="card-desc">Search YouTube by title and instantly play a randomly selected matching video.</p>
+          <div class="card-input-group">
+            <label class="input-label" for="youtubeQuery">Search title</label>
+            <input
+              id="youtubeQuery"
+              type="text"
+              class="card-input"
+              placeholder="e.g. lo-fi beats, FIFA highlights…"
+              maxlength="120"
+            />
+          </div>
+          <button class="card-btn btn-youtube" id="btn-youtube" onclick="runTask('youtube')">
+            <span class="btn-icon">▶</span>
+            <span class="btn-label">Run Task</span>
+            <span class="btn-spinner hidden">⟳</span>
+          </button>
+        </div>
+
+        <!-- ChatGPT Card -->
+        <div class="card card-chatgpt" id="card-chatgpt">
+          <div class="card-glow"></div>
+          <div class="card-header">
+            <div class="card-icon">🤖</div>
+            <div class="card-badge">ChatGPT</div>
+          </div>
+          <h3 class="card-title">Make It Count</h3>
+          <p class="card-desc">Open ChatGPT and send a prompt that makes the AI count from 1 to 20, one number per line.</p>
+          <div class="card-prompt-preview">
+            <span class="preview-label">Prompt</span>
+            <span class="preview-text">"Please count from 1 to 20, one number per line."</span>
+          </div>
+          <button class="card-btn btn-chatgpt" id="btn-chatgpt" onclick="runTask('chatgpt')">
+            <span class="btn-icon">💬</span>
+            <span class="btn-label">Run Task</span>
+            <span class="btn-spinner hidden">⟳</span>
+          </button>
+        </div>
+
+        <!-- Clone Card -->
+        <div class="card card-clone" id="card-clone">
+          <div class="card-glow"></div>
+          <div class="card-header">
+            <div class="card-icon">🌐</div>
+            <div class="card-badge">Cloner</div>
+          </div>
+          <h3 class="card-title">Clone Website</h3>
+          <p class="card-desc">Navigate to any URL and download its full HTML + CSS + JS to a local folder.</p>
+          <div class="card-input-group">
+            <label class="input-label" for="cloneUrl">Target URL</label>
+            <input
+              id="cloneUrl"
+              type="url"
+              class="card-input"
+              placeholder="https://example.com"
+            />
+          </div>
+          <button class="card-btn btn-clone" id="btn-clone" onclick="runTask('clone')">
+            <span class="btn-icon">⬇</span>
+            <span class="btn-label">Run Task</span>
+            <span class="btn-spinner hidden">⟳</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── Live Terminal ── -->
+    <section class="terminal-section" id="terminalSection">
+      <div class="terminal-header">
+        <div class="terminal-dots">
+          <span class="tdot red"></span>
+          <span class="tdot yellow"></span>
+          <span class="tdot green"></span>
+        </div>
+        <span class="terminal-title" id="terminalTitle">agent.js — ready</span>
+        <div class="terminal-actions">
+          <button class="term-action-btn" onclick="clearTerminal()" title="Clear">🗑</button>
+          <button class="term-action-btn" onclick="scrollTerminalToBottom()" title="Scroll to bottom">⬇</button>
+        </div>
+      </div>
+      <div class="terminal-body" id="terminalBody">
+        <div class="term-line welcome">
+          <span class="term-prompt">$</span>
+          <span class="term-text"> Welcome to <strong>AgentUI</strong>. Select a task above to get started.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Screenshots Gallery ── -->
+    <section class="gallery-section" id="gallerySection">
+      <div class="gallery-header">
+        <h2 class="section-title">Screenshots</h2>
+        <button class="refresh-btn" onclick="loadScreenshots()">↻ Refresh</button>
+      </div>
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-empty">No screenshots yet. Run a task to capture them.</div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ── Lightbox ── -->
+  <div class="lightbox hidden" id="lightbox" onclick="closeLightbox()">
+    <img class="lightbox-img" id="lightboxImg" src="" alt="Screenshot" />
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <!-- ── Toast ── -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

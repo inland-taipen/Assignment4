@@ -1,0 +1,26 @@
+{
+  "name": "website-automation-agent",
+  "version": "1.0.0",
+  "description": "AI-driven browser automation agent using Playwright + Groq Vision",
+  "main": "agent.js",
+  "type": "module",
+  "scripts": {
+    "start": "node agent.js",
+    "dev": "node --watch agent.js",
+    "server": "node server.js",
+    "youtube": "node agent.js --youtube",
+    "chatgpt": "node agent.js --chatgpt",
+    "clone": "node agent.js --clone"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^5.2.1",
+    "groq-sdk": "^0.13.0",
+    "playwright": "^1.45.0",
+    "playwright-extra": "^4.3.6",
+    "playwright-extra-plugin-stealth": "^0.0.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
